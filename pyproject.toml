@@ -1,0 +1,22 @@
+[project]
+name = "comfyui-rvc-webui"
+description = "RVC (Retrieval-based Voice Conversion) nodes for ComfyUI (AI voice changing via external RVC portable environment)"
+version = "1.0.0"
+license = { text = "MIT" }
+readme = "README.md"
+authors = [
+    { name = "Wang-Huachen", email = "oisun@qq.com" },
+]
+
+requires-python = ">=3.10"
+dependencies = [
+    "soundfile>=0.12.1",
+]
+
+[project.urls]
+Repository = "https://github.com/Wang-Huachen/ComfyUI-RVC-WebUI"
+
+[tool.comfy]
+DisplayName = "RVC WebUI Voice Conversion"
+PublisherId = "wanghuachen"
+Icon = ""

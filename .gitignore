@@ -1,0 +1,6 @@
+config.json
+__pycache__/
+*.pyc
+js/model_data.json
+.claude/
+.DS_Store
