@@ -7,7 +7,7 @@ RVC (Retrieval-based Voice Conversion) 声音变声节点 for ComfyUI。
 ## 安装
 
 1. 将本目录放入 ComfyUI 的 `custom_nodes/` 目录下
-2. 确保已安装 RVC 便携包（例如 `D:\voice_ai\RVC20240604Nvidia50x0`）
+2. 确保已安装 RVC 便携包（例如 `D:\RVC20240604Nvidia50x0`）
 3. 重启 ComfyUI
 
 ## 配置
@@ -16,7 +16,7 @@ RVC (Retrieval-based Voice Conversion) 声音变声节点 for ComfyUI。
 
 ```json
 {
-    "rvc_root": "D:\\voice_ai\\RVC20240604Nvidia50x0",
+    "rvc_root": "D:\\RVC20240604Nvidia50x0",
     "python_env": ""
 }
 ```
@@ -52,7 +52,7 @@ RVC (Retrieval-based Voice Conversion) 声音变声节点 for ComfyUI。
 
 > **关于 `index_path` 的选项：**
 >
-> - **`auto`** — 调用 RVC 自带的自动匹配逻辑，在 `logs/` 目录下搜索文件名**包含完整模型名**的 `.index` 文件（排除 `trained_` 前缀的），返回第一个匹配项。例如模型 `kikiV1.pth` 能自动匹配到 `logs/kikiV1.index`。但如果索引文件名不含完整的 epoch/step 后缀（如模型 `Declan_Galbraith_e240_s6720.pth` 对应的索引 `added_IVF..._Declan_Galbraith_v2.index` 缺少 `_e240_s6720`），则自动匹配会失败，需手动选择。
+> - **`auto`** — 调用 RVC 自带的自动匹配逻辑，在 `logs/` 目录下搜索文件名**包含完整模型名**的 `.index` 文件（排除 `trained_` 前缀的），返回第一个匹配项。例如模型 `kikiV1.pth` 能自动匹配到 `logs/kikiV1.index`。但如果索引文件名不含完整的 epoch/step 后缀（如模型 `xxx_e250_s6000.pth` 对应的索引 `added_IVF..._xxx_v2.index` 缺少 `_e250_s6000`），则自动匹配会失败，需手动选择。
 > - **`none`** — 不使用任何索引。
 > - **具体索引文件名** — 全部扫描自 `logs/` 和 `assets/indices/` 目录，列出所有 `.index` 文件供手动选择。
 
