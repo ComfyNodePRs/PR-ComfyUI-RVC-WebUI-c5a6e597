@@ -42,12 +42,12 @@ RVC (Retrieval-based Voice Conversion) 声音变声节点 for ComfyUI。
 | model_name | COMBO | 第一个模型 | RVC 声音模型（`.pth` 文件），从 `assets/weights/` 扫描 |
 | index_path | COMBO | auto | FAISS 索引文件（auto=自动匹配, none=不使用） |
 | f0_up_key | INT | 0 | 音高偏移（半音），+12=升高八度 |
-| f0_method | COMBO | harvest | 音高提取算法：harvest/pm/crepe/rmvpe/fcpe |
+| f0_method | COMBO | rmvpe | 音高提取算法：rmvpe/pm/crepe/harvest |
 | index_rate | FLOAT | 0.75 | 索引特征混合比率（0=不使用, 1=完全使用） |
 | filter_radius | INT | 3 | 音高中值滤波半径（0=禁用, ≥3=启用） |
 | resample_sr | INT | 0 | 输出采样率（0=使用模型原始采样率） |
-| rms_mix_rate | FLOAT | 1.0 | RMS 音量混合（0=转换后音量, 1=匹配输入） |
-| protect | FLOAT | 0.25 | 清辅音保护（0=不保护, 0.5=最大保护） |
+| rms_mix_rate | FLOAT | 0.25 | RMS 音量包络混合（0=匹配输入音量包络, 1=保留输出音量包络） |
+| protect | FLOAT | 0.33 | 清辅音保护（0=最大保护, 0.5=不保护） |
 | device | COMBO | auto | 推理设备 |
 
 > **关于 `index_path` 的选项：**

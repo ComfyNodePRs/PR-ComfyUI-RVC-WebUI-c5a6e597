@@ -87,9 +87,9 @@ class RVCConvert(io.ComfyNode):
                 ),
 
                 io.Combo.Input("f0_method",
-                    options=["harvest", "pm", "crepe", "rmvpe", "fcpe"],
-                    default="harvest",
-                    tooltip="音高提取算法：harvest(最准) / rmvpe(最快) / crepe(较准)",
+                    options=["harvest", "pm", "crepe", "rmvpe"],
+                    default="rmvpe",
+                    tooltip="音高提取算法：rmvpe(推荐/效果最好) / pm(最快) / harvest(低音好) / crepe(效果好)",
                 ),
 
                 io.Float.Input("index_rate",
@@ -103,18 +103,18 @@ class RVCConvert(io.ComfyNode):
                 ),
 
                 io.Int.Input("resample_sr",
-                    default=0, min=0, max=48000, step=1000,
+                    default=0, min=0, max=48000, step=1,
                     tooltip="输出重采样率（0=使用模型原始采样率）",
                 ),
 
                 io.Float.Input("rms_mix_rate",
-                    default=1.0, min=0.0, max=1.0, step=0.01,
-                    tooltip="RMS 音量混合（0=转换后音量, 1=匹配输入音量）",
+                    default=0.25, min=0.0, max=1.0, step=0.01,
+                    tooltip="RMS 音量包络混合（0=匹配输入音量包络, 1=保留输出音量包络）",
                 ),
 
                 io.Float.Input("protect",
-                    default=0.25, min=0.0, max=0.5, step=0.01,
-                    tooltip="清辅音保护（0=不保护, 0.5=最大保护）",
+                    default=0.33, min=0.0, max=0.5, step=0.01,
+                    tooltip="清辅音保护（0=最大保护, 0.5=不保护）",
                 ),
 
                 io.Combo.Input("device",
